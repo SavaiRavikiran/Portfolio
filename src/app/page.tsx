@@ -23,9 +23,8 @@ import {
 } from 'lucide-react'
 import { useScrollAnimations } from '@/hooks/use-in-view'
 import { highlightKeywords } from '@/lib/highlight-keywords'
-import { SITE_EMAIL, SITE_GITHUB, SITE_LINKEDIN } from '@/lib/site'
-import { PencilButton } from '@/components/PencilButton'
-import { ThemeToggle } from '@/components/ThemeToggle'
+import { SITE_EMAIL, SITE_GITHUB, SITE_LINKEDIN } from '@/lib/constants'
+import { PencilButton, ThemeToggle } from '@/components/common'
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -68,6 +67,46 @@ export default function Home() {
     { label: 'Contact', id: 'contact' },
   ]
 
+  const sectionIds = ['home', 'about', 'services', 'skills', 'certs', 'experience', 'projects', 'metrics', 'faq', 'contact']
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== ' ' && e.key !== 'ArrowDown') return
+      const target = e.target as HTMLElement
+      if (target.closest('input, textarea, [contenteditable="true"]')) return
+      if (e.key === ' ' && (target.closest('button') || target.closest('a[href]'))) return
+      if (e.key === ' ') e.preventDefault()
+
+      const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+      if (sections.length === 0) return
+
+      const viewportCenter = window.scrollY + window.innerHeight / 2
+      let currentIndex = 0
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].getBoundingClientRect()
+        const top = rect.top + window.scrollY
+        const bottom = top + rect.height
+        if (viewportCenter >= top && viewportCenter <= bottom) {
+          currentIndex = i
+          break
+        }
+        if (viewportCenter < top) {
+          currentIndex = Math.max(0, i - 1)
+          break
+        }
+        currentIndex = i
+      }
+
+      const nextIndex = currentIndex + 1
+      if (nextIndex < sections.length) {
+        sections[nextIndex].scrollIntoView({ behavior: 'smooth', block: 'start' })
+        setActiveSection(sectionIds[nextIndex])
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown, { passive: false })
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
   const menuAriaExpanded = isMenuOpen ? 'true' : 'false'
 
   return (
@@ -82,7 +121,7 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-14 min-h-[3rem] sm:h-16 safe-area-nav">
           <Link href="#home" className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:ring-offset-slate-900 rounded-lg" aria-label="Go to home">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 dark:bg-blue-500 flex items-center justify-center icon-hover transition-transform">
+            <div className="w-8 h-8 rounded-lg bg-blue-600 dark:bg-blue-500 flex items-center justify-center icon-hover transition-transform nav-logo-glow rounded-lg animate-icon-hover">
               <Terminal size={20} className="text-white" />
             </div>
             <span className="font-bold text-lg">RS</span>
@@ -163,15 +202,16 @@ export default function Home() {
       <section id="home" className="min-h-[100dvh] min-h-screen flex items-center justify-center pt-16 sm:pt-20 px-4 pb-8 safe-area-main relative overflow-hidden">
         <div className="max-w-4xl mx-auto w-full">
           {/* Animated background blobs - smaller on mobile */}
-          <div className="hero-blob absolute top-20 sm:top-40 -left-16 sm:-left-20 w-48 h-48 sm:w-96 sm:h-96 bg-blue-500/10 dark:bg-blue-400/15 rounded-full blur-3xl opacity-60" />
-          <div className="hero-blob-2 absolute bottom-20 sm:bottom-40 -right-16 sm:-right-20 w-48 h-48 sm:w-96 sm:h-96 bg-blue-400/10 dark:bg-blue-500/15 rounded-full blur-3xl opacity-60" />
+          <div className="hero-blob absolute top-20 sm:top-40 -left-16 sm:-left-20 w-48 h-48 sm:w-96 sm:h-96 bg-blue-500/10 dark:bg-blue-400/15 rounded-full blur-3xl opacity-60 animate-cloud-float" />
+          <div className="hero-blob-2 absolute bottom-20 sm:bottom-40 -right-16 sm:-right-20 w-48 h-48 sm:w-96 sm:h-96 bg-blue-400/10 dark:bg-blue-500/15 rounded-full blur-3xl opacity-60 animate-cloud-float animate-cloud-float-delay" />
 
           <div className="relative z-10 text-center space-y-5 sm:space-y-8">
             <div className="inline-flex items-center gap-2 px-3 py-2 sm:px-4 hand-drawn-radius-sm border-2 border-blue-500/40 dark:border-blue-400/50 bg-blue-500/5 dark:bg-blue-500/10 animate-slide-up">
-              <Zap size={16} className="text-blue-600 dark:text-blue-400 flex-shrink-0" />
+              <Zap size={16} className="text-blue-600 dark:text-blue-400 flex-shrink-0 animate-server-pulse rounded p-0.5" />
               <span className="text-xs sm:text-sm font-medium">
                 Enterprise {highlightKeywords('DevOps')} Engineering
               </span>
+              <span className="inline-block w-0.5 h-4 bg-blue-600 dark:bg-blue-400 animate-terminal-blink" aria-hidden />
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight animate-slide-up-delay-1">
@@ -216,8 +256,12 @@ export default function Home() {
               </PencilButton>
             </div>
 
+            {/* Pipeline flow line – DevOps CI/CD feel */}
+            <div className="pt-6 sm:pt-8 animate-slide-up-delay-5 w-full max-w-xs mx-auto">
+              <div className="h-0.5 rounded-full bg-gradient-to-r from-transparent via-blue-500/60 to-transparent animate-pipeline-flow origin-center" aria-hidden />
+            </div>
             {/* Scroll indicator */}
-            <div className="pt-8 sm:pt-12 animate-slide-up-delay-5">
+            <div className="pt-6 sm:pt-8">
               <div className="w-6 h-10 border-2 border-blue-500/30 dark:border-blue-400/40 rounded-full flex justify-center animate-scroll-float">
                 <div className="w-1 h-2 bg-blue-600 dark:bg-blue-400 rounded-full mt-2 animate-pulse-soft" />
               </div>
@@ -284,7 +328,8 @@ export default function Home() {
       <section id="services" className="py-12 sm:py-16 md:py-20 px-4 bg-transparent" aria-labelledby="services-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-right">
           <h2 id="services-heading" className="text-3xl sm:text-4xl font-bold mb-4">{highlightKeywords('DevOps & Cloud Engineering Services')}</h2>
-          <span className="section-heading-line mb-4" aria-hidden />
+          <span className="section-heading-line mb-2" aria-hidden />
+          <div className="h-0.5 w-24 rounded-full bg-gradient-to-r from-blue-500 to-blue-400 opacity-80 animate-pipeline-flow mb-6" aria-hidden />
           <p className="text-base sm:text-lg text-[hsl(var(--foreground))]/70 mb-8 sm:mb-12 max-w-3xl">
             {highlightKeywords('I help organizations build and scale reliable cloud infrastructure, automate CI/CD pipelines, and adopt Kubernetes and DevOps best practices. From AWS and multi-cloud architecture to infrastructure as code (Terraform, Ansible) and site reliability engineering (SRE), I deliver enterprise-grade solutions that improve deployment speed, uptime, and security.')}
           </p>
@@ -315,7 +360,7 @@ export default function Home() {
                 description: 'Security integrated into CI/CD: SAST/DAST, dependency and container image scanning (Trivy, Snyk), secret management, and compliance-as-code for regulated environments.',
               },
             ].map((s, idx) => (
-              <div key={idx} className="glass-card p-6 stagger-item">
+              <div key={idx} className="glass-card p-6 stagger-item animate-deploy-hover">
                 <h3 className="text-xl font-bold mb-2">{highlightKeywords(s.title)}</h3>
                 <p className="text-[hsl(var(--foreground))]/70 text-sm">{highlightKeywords(s.description)}</p>
               </div>
@@ -367,12 +412,14 @@ export default function Home() {
               return (
                 <div key={idx} className="glass-card p-6 stagger-item">
                   <div className="flex items-center gap-3 mb-4">
-                    <Icon size={24} className="text-blue-600 dark:text-blue-400" />
+                    <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-500/10 dark:bg-blue-500/20 animate-server-pulse">
+                      <Icon size={24} className="text-blue-600 dark:text-blue-400" />
+                    </div>
                     <h3 className="font-bold">{highlightKeywords(skillGroup.category)}</h3>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {skillGroup.skills.map((skill, i) => (
-                      <span key={i} className="tech-badge">
+                      <span key={i} className="tech-badge tech-badge-glow">
                         {highlightKeywords(skill)}
                       </span>
                     ))}
@@ -388,7 +435,7 @@ export default function Home() {
       <section id="certs" className="py-12 sm:py-16 md:py-20 px-4 bg-transparent" aria-labelledby="certs-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-left">
           <h2 id="certs-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Certifications & Awards</h2>
-
+          <div className="h-1 w-20 rounded-full bg-blue-500/60 animate-data-stream mb-8" aria-hidden />
           <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
             {[
               {
@@ -422,8 +469,8 @@ export default function Home() {
             ].map((cert, idx) => {
               const Icon = cert.icon
               return (
-                <div key={idx} className="glass-card p-6 flex gap-4 stagger-item">
-                  <div className="w-14 h-14 rounded-lg bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center flex-shrink-0">
+                <div key={idx} className="glass-card p-6 flex gap-4 stagger-item animate-deploy-hover animate-border-glow relative overflow-hidden">
+                  <div className="w-14 h-14 rounded-lg bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center flex-shrink-0 animate-server-pulse">
                     <Icon size={28} className="text-blue-600 dark:text-blue-400" />
                   </div>
                   <div className="flex-1">
@@ -445,7 +492,10 @@ export default function Home() {
       <section id="experience" className="py-12 sm:py-16 md:py-20 px-4 bg-transparent" aria-labelledby="experience-heading">
         <div className="max-w-4xl mx-auto animate-on-scroll animate-from-right">
           <h2 id="experience-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Professional Experience</h2>
-
+          <div className="flex items-center gap-2 mb-8">
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-timeline-dot" aria-hidden />
+            <div className="h-0.5 flex-1 max-w-[4rem] rounded-full bg-gradient-to-r from-blue-500 to-transparent animate-pipeline-flow" aria-hidden />
+          </div>
           <div className="space-y-8">
             {[
               {
@@ -524,7 +574,8 @@ export default function Home() {
       <section id="projects" className="py-12 sm:py-16 md:py-20 px-4 bg-transparent" aria-labelledby="projects-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-left">
           <h2 id="projects-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Featured Projects</h2>
-          <span className="section-heading-line -mt-6 mb-8 sm:mb-12 block" aria-hidden />
+          <span className="section-heading-line -mt-6 mb-2 block" aria-hidden />
+          <div className="h-0.5 w-28 rounded-full overflow-hidden mb-8 sm:mb-12 bg-blue-500/20" aria-hidden><div className="h-full w-full animate-data-stream rounded-full" /></div>
 
           <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
             {[
@@ -565,14 +616,15 @@ export default function Home() {
                 impact: 'Identified and resolved 100+ vulnerabilities',
               },
             ].map((project, idx) => (
-              <div key={idx} className="glass-card p-6 group hover:border-blue-500/50 stagger-item">
+              <div key={idx} className={`glass-card p-6 group hover:border-blue-500/50 stagger-item animate-deploy-hover ${idx === 0 ? 'animate-build-progress' : ''}`}>
                 <h3 className="text-xl font-bold mb-2">{highlightKeywords(project.title)}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">{highlightKeywords(project.description)}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tech.map((t, i) => (
-                    <span key={i} className="tech-badge text-xs">{highlightKeywords(t)}</span>
+                    <span key={i} className="tech-badge tech-badge-glow text-xs">{highlightKeywords(t)}</span>
                   ))}
                 </div>
+                {idx === 0 && <div className="build-progress-bar mb-3 rounded" aria-hidden />}
                 <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 text-sm font-medium">
                   <span className="text-lg">📈</span>
                   {highlightKeywords(project.impact)}
@@ -599,7 +651,7 @@ export default function Home() {
               return (
                 <div key={idx} className="glass-card p-5 sm:p-8 text-center stagger-item">
                   <Icon size={28} className="mx-auto mb-3 sm:mb-4 text-blue-600 dark:text-blue-400 sm:w-8 sm:h-8" />
-                  <div className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2 text-gray-900 dark:text-gray-100">{item.metric}</div>
+                  <div className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2 text-gray-900 dark:text-gray-100 animate-metric-glow">{item.metric}</div>
                   <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-tight">{highlightKeywords(item.label)}</p>
                 </div>
               )
@@ -611,7 +663,8 @@ export default function Home() {
       {/* FAQ Section - SEO-friendly for featured snippets */}
       <section id="faq" className="py-12 sm:py-16 md:py-20 px-4 bg-transparent" aria-labelledby="faq-heading">
         <div className="max-w-3xl mx-auto animate-on-scroll animate-from-left">
-          <h2 id="faq-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Frequently Asked Questions</h2>
+          <h2 id="faq-heading" className="text-3xl sm:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
+          <div className="h-0.5 w-16 rounded-full overflow-hidden mb-8 sm:mb-12 bg-blue-500/20" aria-hidden><div className="h-full w-full animate-data-stream rounded-full" /></div>
           <div className="space-y-6">
             {[
               {
@@ -635,7 +688,7 @@ export default function Home() {
                 a: 'Start with automation of builds and deployments, add monitoring and logging, adopt IaC, and integrate security into the pipeline (DevSecOps). Investing in documentation, runbooks, and blameless post-mortems also strengthens DevOps culture.',
               },
             ].map((faq, idx) => (
-              <article key={idx} className="glass-card p-6 stagger-item">
+              <article key={idx} className="glass-card p-6 stagger-item animate-deploy-hover animate-border-glow">
                 <h3 className="text-lg font-bold mb-2 text-blue-600 dark:text-blue-400">{highlightKeywords(faq.q)}</h3>
                 <p className="text-[hsl(var(--foreground))]/70 text-sm leading-relaxed">{highlightKeywords(faq.a)}</p>
               </article>

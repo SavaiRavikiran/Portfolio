@@ -2,14 +2,9 @@
 
 import { useEffect } from 'react'
 
-const ROOT_MARGIN_DESKTOP = '0px 0px -80px 0px'
-const ROOT_MARGIN_MOBILE = '0px 0px -40px 0px' // trigger a bit earlier on small screens
-const THRESHOLD = 0.08
-
-function getRootMargin() {
-  if (typeof window === 'undefined') return ROOT_MARGIN_DESKTOP
-  return window.innerWidth < 768 ? ROOT_MARGIN_MOBILE : ROOT_MARGIN_DESKTOP
-}
+// Trigger when element has scrolled up ~1 viewport into view (top 55% of screen)
+const ROOT_MARGIN = '0px 0px -45% 0px'
+const THRESHOLD = 0.12
 
 export function useScrollAnimations() {
   useEffect(() => {
@@ -28,7 +23,7 @@ export function useScrollAnimations() {
           }
         })
       },
-      { rootMargin: getRootMargin(), threshold: THRESHOLD }
+      { rootMargin: ROOT_MARGIN, threshold: THRESHOLD }
     )
 
     elements.forEach((el) => observer.observe(el))

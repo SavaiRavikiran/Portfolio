@@ -2,9 +2,9 @@ import React from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Terminal, ArrowLeft, Calendar, Clock } from 'lucide-react'
-import { getPostBySlug, getAllSlugs } from '@/lib/blog-posts'
+import { getPostBySlug, getAllSlugs } from '@/lib/blog'
 import { highlightKeywords } from '@/lib/highlight-keywords'
-import { ThemeToggle } from '@/components/ThemeToggle'
+import { ThemeToggle } from '@/components/common'
 
 type Props = { params: Promise<{ slug: string }> }
 

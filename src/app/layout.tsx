@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Dancing_Script } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { ContactWidget } from '@/components/ContactWidget'
-import { ThemeProvider } from '@/components/theme-provider'
-import { SITE_GITHUB, SITE_LINKEDIN } from '@/lib/site'
+import { ContactWidget, CursorAero, ThemeProvider } from '@/components/common'
+import { SITE_GITHUB, SITE_LINKEDIN, SITE_URL } from '@/lib/constants'
 import './globals.css'
 
 const dancingScript = Dancing_Script({
@@ -13,7 +12,7 @@ const dancingScript = Dancing_Script({
   display: 'swap',
 })
 
-const siteUrl = 'https://ravikiransavai.com'
+const siteUrl = SITE_URL
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -74,6 +73,7 @@ export const metadata: Metadata = {
   alternates: { canonical: siteUrl },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/icon.svg', type: 'image/svg+xml' }],
   },
   category: 'technology',
 }
@@ -149,6 +149,7 @@ export default function RootLayout({
           />
           {children}
           <ContactWidget />
+          <CursorAero />
         </ThemeProvider>
         <Analytics />
       </body>

@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { Terminal, ArrowLeft, Calendar, Clock } from 'lucide-react'
-import { blogPosts } from '@/lib/blog-posts'
+import { blogPosts } from '@/lib/blog'
 import { highlightKeywords } from '@/lib/highlight-keywords'
-import { ThemeToggle } from '@/components/ThemeToggle'
+import { ThemeToggle } from '@/components/common'
 
 export const metadata = {
   title: 'Blog | Ravikiran Savai',

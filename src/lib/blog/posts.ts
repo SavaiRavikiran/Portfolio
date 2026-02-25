@@ -1,12 +1,4 @@
-export type BlogPost = {
-  slug: string
-  title: string
-  excerpt: string
-  date: string
-  category: string
-  readTime: string
-  content: string
-}
+import type { BlogPost } from './types'
 
 export const blogPosts: BlogPost[] = [
   {
@@ -40,16 +32,16 @@ export const blogPosts: BlogPost[] = [
     category: 'IaC',
     readTime: '6 min read',
     content: `
-      Well-designed Terraform modules reduce duplication and enforce standards. Here’s a simple approach that scales.
+      Well-designed Terraform modules reduce duplication and enforce standards. Here's a simple approach that scales.
 
       **Single responsibility**  
-      Each module should do one thing: e.g. a VPC module, an EKS cluster module, or an RDS instance module. Avoid “mega modules” that create entire environments.
+      Each module should do one thing: e.g. a VPC module, an EKS cluster module, or an RDS instance module. Avoid "mega modules" that create entire environments.
 
       **Sensible defaults, override when needed**  
-      Expose variables for things that change between environments (e.g. instance size, enabled features). Use defaults for opinionated choices so callers don’t need to specify everything.
+      Expose variables for things that change between environments (e.g. instance size, enabled features). Use defaults for opinionated choices so callers don't need to specify everything.
 
       **Outputs as contracts**  
-      Output the IDs and attributes that other modules or applications need (e.g. VPC ID, subnet IDs, EKS cluster name). Treat outputs as the module’s API and keep them stable.
+      Output the IDs and attributes that other modules or applications need (e.g. VPC ID, subnet IDs, EKS cluster name). Treat outputs as the module's API and keep them stable.
 
       **Versioning**  
       Pin module versions in root modules (e.g. git tags or Terraform Registry). This avoids surprise changes when someone runs terraform apply.
@@ -63,7 +55,7 @@ export const blogPosts: BlogPost[] = [
     category: 'CI/CD',
     readTime: '7 min read',
     content: `
-      Slow pipelines block developers and delay feedback. Here’s how we reduced pipeline duration significantly.
+      Slow pipelines block developers and delay feedback. Here's how we reduced pipeline duration significantly.
 
       **Caching**  
       Cache dependency directories (e.g. npm, Maven, pip) between runs. Use job-level or distributed caches and invalidate only when lockfiles or requirements change.
@@ -86,7 +78,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Observability',
     readTime: '10 min read',
     content: `
-      Getting visibility into Kubernetes and application metrics doesn’t have to be complex. Here’s a minimal stack that works.
+      Getting visibility into Kubernetes and application metrics doesn't have to be complex. Here's a minimal stack that works.
 
       **Prometheus Operator**  
       Use the Prometheus Operator to manage Prometheus and ServiceMonitor resources. It handles configuration, storage, and scaling. Deploy with Helm or the official kube-prometheus-stack.

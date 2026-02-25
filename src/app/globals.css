@@ -100,6 +100,53 @@
   }
 }
 
+/* Aero cursor: hide default cursor when custom cursor is active */
+body.cursor-aero-active,
+body.cursor-aero-active * {
+  cursor: none !important;
+}
+
+/* Aero cursor dot – glass-style circle that follows the mouse */
+.cursor-aero-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.18);
+  border: 2px solid rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.cursor-aero-dot.cursor-aero-dot-visible {
+  opacity: 1;
+}
+.dark .cursor-aero-dot {
+  background: rgba(96, 165, 250, 0.2);
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+}
+
+/* Only text inside the cursor circle turns blue (mix-blend-mode: color) */
+.cursor-aero-blue-spot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  background: #2563eb;
+  mix-blend-mode: color;
+}
+.cursor-aero-blue-spot.cursor-aero-dot-visible {
+  opacity: 0.85;
+}
+.dark .cursor-aero-blue-spot {
+  background: #60a5fa;
+}
+
 /* ========== Mobile-first: spacing & touch ========== */
 @media (max-width: 767px) {
   main section {
@@ -555,6 +602,205 @@
   animation: scroll-indicator-float 2.5s ease-in-out infinite;
 }
 
+/* ========== DevOps-themed animations ========== */
+
+/* Pipeline flow: left-to-right “CI/CD” data flow line */
+@keyframes pipeline-flow {
+  0% { transform: scaleX(0); transform-origin: left; }
+  45% { transform: scaleX(1); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: right; }
+  95% { transform: scaleX(0); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: left; }
+}
+.animate-pipeline-flow {
+  animation: pipeline-flow 4s ease-in-out infinite;
+}
+
+/* Terminal cursor blink */
+@keyframes terminal-blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.animate-terminal-blink {
+  animation: terminal-blink 1.2s step-end infinite;
+}
+
+/* Server/node pulse: gentle ring expand (for icons or cards) */
+@keyframes server-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+}
+.animate-server-pulse {
+  animation: server-pulse 2.5s ease-in-out infinite;
+}
+.dark .animate-server-pulse {
+  animation: server-pulse 2.5s ease-in-out infinite;
+}
+
+/* Tech badge: subtle glow on hover */
+@keyframes badge-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.3); }
+  50% { box-shadow: 0 0 12px 2px rgba(59, 130, 246, 0.25); }
+}
+.tech-badge-glow:hover {
+  animation: badge-glow 1.5s ease-in-out infinite;
+}
+
+/* Deploy lift: extra blue glow on card hover (works with existing glass-card hover) */
+.glass-card.animate-deploy-hover:hover {
+  box-shadow: 0 12px 28px -8px rgba(59, 130, 246, 0.22), 0 0 0 1px rgba(59, 130, 246, 0.12);
+}
+.dark .glass-card.animate-deploy-hover:hover {
+  box-shadow: 0 12px 28px -8px rgba(59, 130, 246, 0.3), 0 0 0 1px rgba(96, 165, 250, 0.2);
+}
+
+/* Code bracket / syntax highlight sweep (gradient moves) */
+@keyframes syntax-sweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.animate-syntax-sweep {
+  background-size: 200% 100%;
+  background-image: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.12) 45%, rgba(59, 130, 246, 0.2) 50%, rgba(59, 130, 246, 0.12) 55%, transparent 100%);
+  animation: syntax-sweep 6s linear infinite;
+}
+
+/* Hex grid / infra dots: subtle moving background */
+@keyframes infra-dots {
+  0%, 100% { opacity: 0.4; transform: translate(0, 0); }
+  33% { opacity: 0.6; transform: translate(2px, -2px); }
+  66% { opacity: 0.5; transform: translate(-2px, 2px); }
+}
+.animate-infra-dots {
+  animation: infra-dots 8s ease-in-out infinite;
+}
+
+/* Metric counter glow: soft pulse for stats */
+@keyframes metric-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.08); }
+}
+.animate-metric-glow {
+  animation: metric-glow 3s ease-in-out infinite;
+}
+
+/* Border flow: rotating gradient border (DevOps “active” feel) */
+@keyframes border-flow {
+  to { --border-angle: 360deg; }
+}
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.animate-border-flow {
+  --border-angle: 0deg;
+  background: linear-gradient(var(--border-color, #111827), var(--border-color, #111827)) padding-box,
+    conic-gradient(from var(--border-angle), #2563eb, #60a5fa, #93c5fd, #2563eb) border-box;
+  border: 2px solid transparent;
+  animation: border-flow 4s linear infinite;
+}
+.dark .animate-border-flow {
+  --border-color: #0f172a;
+}
+
+/* Icon hover: subtle rotate (terminal/deploy feel) */
+@keyframes icon-hover-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-icon-hover:hover {
+  animation: icon-hover-spin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Timeline dot pulse: for experience/journey connectors */
+@keyframes timeline-dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50% { transform: scale(1.15); opacity: 0.9; box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+}
+.animate-timeline-dot {
+  animation: timeline-dot-pulse 2s ease-in-out infinite;
+}
+
+/* Cloud float: gentle vertical drift (for cloud/DevOps sections) */
+@keyframes cloud-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-cloud-float {
+  animation: cloud-float 5s ease-in-out infinite;
+}
+.animate-cloud-float-delay {
+  animation-delay: 1.5s;
+}
+
+/* Nav logo glow on hover */
+.nav-logo-glow:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+  transition: box-shadow 0.3s ease;
+}
+.dark .nav-logo-glow:hover {
+  box-shadow: 0 0 24px rgba(96, 165, 250, 0.5);
+}
+
+/* Data stream: dashed line that “flows” (moving gradient) */
+@keyframes data-stream {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.animate-data-stream {
+  background: repeating-linear-gradient(90deg, #2563eb 0, #2563eb 8px, transparent 8px, transparent 16px);
+  background-size: 200% 100%;
+  animation: data-stream 3s linear infinite;
+}
+.dark .animate-data-stream {
+  background: repeating-linear-gradient(90deg, #60a5fa 0, #60a5fa 8px, transparent 8px, transparent 16px);
+}
+
+/* Build progress: bar fills on hover (like a deploy progress) */
+.animate-build-progress .build-progress-bar {
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.animate-build-progress:hover .build-progress-bar {
+  width: 100%;
+}
+
+/* Cert badge shine: one-time shine on scroll into view */
+@keyframes cert-shine {
+  0% { opacity: 0; transform: translateX(-100%); }
+  50% { opacity: 1; transform: translateX(100%); }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+.animate-cert-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.25) 50%, transparent 60%);
+  animation: cert-shine 1.2s ease-out;
+  pointer-events: none;
+}
+
+/* Ripple: subtle scale from center on active */
+@keyframes ripple {
+  from { transform: scale(0.95); opacity: 0.5; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+.animate-ripple:active::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, transparent 70%);
+  animation: ripple 0.5s ease-out;
+  pointer-events: none;
+}
+
 /* Nav bar: smooth shadow & backdrop on scroll */
 nav {
   transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -587,9 +833,21 @@ nav {
   .animate-slide-up-delay-5,
   .animate-page-load,
   .animate-pulse-soft,
-  .animate-scroll-float {
+  .animate-scroll-float,
+  .animate-pipeline-flow,
+  .animate-terminal-blink,
+  .animate-server-pulse,
+  .animate-metric-glow,
+  .animate-border-glow,
+  .animate-timeline-dot,
+  .animate-cloud-float,
+  .animate-data-stream,
+  .animate-icon-hover:hover {
     animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+  .tech-badge-glow:hover {
+    animation: none !important;
   }
   .glass-card::before {
     animation: none !important;

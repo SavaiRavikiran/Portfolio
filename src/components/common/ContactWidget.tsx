@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { MessageCircle, Phone, Mail, X } from 'lucide-react'
-import { SITE_EMAIL, SITE_PHONE, SITE_WHATSAPP_NUMBER } from '@/lib/site'
+import { SITE_EMAIL, SITE_PHONE, SITE_WHATSAPP_NUMBER } from '@/lib/constants'
 
 export function ContactWidget() {
   const [isOpen, setIsOpen] = useState(false)
