@@ -160,6 +160,20 @@ body.cursor-aero-active * {
   .stagger-item {
     transition-duration: 0.45s;
   }
+  /* Card padding for comfortable reading and tap space */
+  .glass-card {
+    padding: 1.25rem !important;
+  }
+  /* Prevent long words/URLs from causing horizontal scroll */
+  .glass-card p,
+  main section p {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  /* Slightly more readable line height on small screens */
+  main section p {
+    line-height: 1.6;
+  }
 }
 
 /* Mobile: safe area and touch utilities (unlayered so they apply) */
@@ -251,6 +265,12 @@ body.cursor-aero-active * {
 .tap-target {
   min-width: 2.75rem;
   min-height: 2.75rem;
+}
+@media (max-width: 767px) {
+  .tap-target {
+    min-width: 3rem;
+    min-height: 3rem;
+  }
 }
 
 /* Mobile menu: slide-down entrance */

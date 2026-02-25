@@ -75,7 +75,7 @@ export function PencilButton({
       >
         <span
           className={cn(
-            'pencil-label rounded-md border border-[#333]/6 dark:border-white/10 px-3 py-1.5 flex items-center justify-center gap-2 min-h-[1.75rem] w-full max-w-[90%] text-sm whitespace-nowrap',
+            'pencil-label rounded-md border border-[#333]/6 dark:border-white/10 px-3 py-2 sm:py-1.5 flex items-center justify-center gap-2 min-h-[2.5rem] sm:min-h-[1.75rem] w-full max-w-[90%] text-sm whitespace-nowrap',
             colors.label
           )}
         >
@@ -98,7 +98,7 @@ export function PencilButton({
   )
 
   const shared = cn(
-    'pencil-button inline-flex items-stretch overflow-visible rounded-l-full text-gray-800 dark:text-gray-100 font-semibold no-underline cursor-pointer touch-manipulation min-h-[2.5rem] transition-transform hover:scale-[1.02] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 dark:ring-offset-slate-900',
+    'pencil-button inline-flex items-stretch overflow-visible rounded-l-full text-gray-800 dark:text-gray-100 font-semibold no-underline cursor-pointer touch-manipulation min-h-[2.75rem] sm:min-h-[2.5rem] py-1 transition-transform hover:scale-[1.02] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 dark:ring-offset-slate-900',
     className
   )
 
