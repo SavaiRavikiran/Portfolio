@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react'
 
-// Trigger when element has scrolled up ~1 viewport into view (top 55% of screen)
-const ROOT_MARGIN = '0px 0px -45% 0px'
-const THRESHOLD = 0.12
+// Trigger when element is just entering view from bottom (top ~85% of screen) so next section appears sooner
+const ROOT_MARGIN = '0px 0px -15% 0px'
+const THRESHOLD = 0.05
 
 export function useScrollAnimations() {
   useEffect(() => {

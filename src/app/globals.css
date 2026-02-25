@@ -150,8 +150,8 @@ body.cursor-aero-active * {
 /* ========== Mobile-first: spacing & touch ========== */
 @media (max-width: 767px) {
   main section {
-    padding-top: 2.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
   /* Slightly shorter animations on mobile for snappier feel */
   .animate-on-scroll {

@@ -199,34 +199,34 @@ export default function Home() {
 
       <main id="main-content" className="animate-page-load">
       {/* Hero Section */}
-      <section id="home" className="min-h-[100dvh] min-h-screen flex items-center justify-center pt-[11rem] sm:pt-32 md:pt-36 px-4 pb-8 safe-area-main relative overflow-hidden">
+      <section id="home" className="min-h-[100dvh] min-h-screen flex items-center justify-center pt-[7.5rem] sm:pt-32 md:pt-36 px-4 pb-4 sm:pb-8 safe-area-main relative overflow-hidden">
         <div className="max-w-4xl mx-auto w-full">
           {/* Animated background blobs - smaller on mobile */}
           <div className="hero-blob absolute top-20 sm:top-40 -left-16 sm:-left-20 w-48 h-48 sm:w-96 sm:h-96 bg-blue-500/10 dark:bg-blue-400/15 rounded-full blur-3xl opacity-60 animate-cloud-float" />
           <div className="hero-blob-2 absolute bottom-20 sm:bottom-40 -right-16 sm:-right-20 w-48 h-48 sm:w-96 sm:h-96 bg-blue-400/10 dark:bg-blue-500/15 rounded-full blur-3xl opacity-60 animate-cloud-float animate-cloud-float-delay" />
 
-          <div className="relative z-10 text-center space-y-5 sm:space-y-8 mt-14 sm:mt-0">
-            <div className="inline-flex items-center gap-2 px-3 py-2 sm:px-4 hand-drawn-radius-sm border-2 border-blue-500/40 dark:border-blue-400/50 bg-blue-500/5 dark:bg-blue-500/10 animate-slide-up">
-              <Zap size={16} className="text-blue-600 dark:text-blue-400 flex-shrink-0 animate-server-pulse rounded p-0.5" />
+          <div className="relative z-10 text-center space-y-3 sm:space-y-5 md:space-y-8 mt-6 sm:mt-0">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 sm:py-2 sm:px-4 hand-drawn-radius-sm border-2 border-blue-500/40 dark:border-blue-400/50 bg-blue-500/5 dark:bg-blue-500/10 animate-slide-up">
+              <Zap size={14} className="text-blue-600 dark:text-blue-400 flex-shrink-0 animate-server-pulse rounded p-0.5 sm:w-4 sm:h-4" />
               <span className="text-xs sm:text-sm font-medium">
                 Enterprise {highlightKeywords('DevOps')} Engineering
               </span>
-              <span className="inline-block w-0.5 h-4 bg-blue-600 dark:bg-blue-400 animate-terminal-blink" aria-hidden />
+              <span className="inline-block w-0.5 h-3.5 sm:h-4 bg-blue-600 dark:bg-blue-400 animate-terminal-blink" aria-hidden />
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight animate-slide-up-delay-1">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold leading-tight animate-slide-up-delay-1">
               {highlightKeywords('Ravikiran Savai')}
             </h1>
 
-            <p className="text-lg sm:text-xl md:text-2xl text-gray-600 dark:text-gray-400 font-light animate-slide-up-delay-2 flex flex-wrap justify-center gap-x-1 gap-y-0">
+            <p className="text-base sm:text-xl md:text-2xl text-gray-600 dark:text-gray-400 font-light animate-slide-up-delay-2 flex flex-wrap justify-center gap-x-1 gap-y-0">
               Certified Senior {highlightKeywords('DevOps')} Engineer | {highlightKeywords('SRE')} | {highlightKeywords('Cloud')} Automation Specialist
             </p>
 
-            <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto animate-slide-up-delay-3 flex flex-wrap justify-center gap-x-1 px-1">
+            <p className="text-sm sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto animate-slide-up-delay-3 flex flex-wrap justify-center gap-x-1 px-1">
               {highlightKeywords('Designing scalable cloud infrastructures, automating CI/CD pipelines, and optimizing enterprise DevOps ecosystems with 6.5+ years of hands-on experience')}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center sm:items-center justify-center gap-3 sm:gap-4 pt-2 sm:pt-4 animate-slide-up-delay-4">
+            <div className="flex flex-col sm:flex-row items-center sm:items-center justify-center gap-2 sm:gap-4 pt-1 sm:pt-4 animate-slide-up-delay-4">
               <PencilButton
                 color="yellow"
                 onClick={() => scrollToSection('projects')}
@@ -256,12 +256,12 @@ export default function Home() {
               </PencilButton>
             </div>
 
-            {/* Pipeline flow line – DevOps CI/CD feel */}
-            <div className="pt-6 sm:pt-8 animate-slide-up-delay-5 w-full max-w-xs mx-auto">
+            {/* Pipeline flow line – DevOps CI/CD feel – visible on single screen on mobile */}
+            <div className="pt-3 sm:pt-6 md:pt-8 animate-slide-up-delay-5 w-full max-w-xs mx-auto">
               <div className="h-0.5 rounded-full bg-gradient-to-r from-transparent via-blue-500/60 to-transparent animate-pipeline-flow origin-center" aria-hidden />
             </div>
             {/* Scroll indicator */}
-            <div className="pt-6 sm:pt-8">
+            <div className="pt-2 sm:pt-6 md:pt-8">
               <div className="w-6 h-10 border-2 border-blue-500/30 dark:border-blue-400/40 rounded-full flex justify-center animate-scroll-float">
                 <div className="w-1 h-2 bg-blue-600 dark:bg-blue-400 rounded-full mt-2 animate-pulse-soft" />
               </div>
@@ -271,7 +271,7 @@ export default function Home() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="about-heading">
+      <section id="about" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="about-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-left">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="space-y-6">
@@ -325,7 +325,7 @@ export default function Home() {
       </section>
 
       {/* Services Section - SEO-rich content */}
-      <section id="services" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="services-heading">
+      <section id="services" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="services-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-right">
           <h2 id="services-heading" className="text-3xl sm:text-4xl font-bold mb-4">{highlightKeywords('DevOps & Cloud Engineering Services')}</h2>
           <span className="section-heading-line mb-2" aria-hidden />
@@ -370,7 +370,7 @@ export default function Home() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="skills-heading">
+      <section id="skills" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="skills-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-right">
           <h2 id="skills-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Technical Skills</h2>
           <span className="section-heading-line -mt-6 mb-8 sm:mb-12 block" aria-hidden />
@@ -432,7 +432,7 @@ export default function Home() {
       </section>
 
       {/* Certifications Section */}
-      <section id="certs" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="certs-heading">
+      <section id="certs" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="certs-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-left">
           <h2 id="certs-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Certifications & Awards</h2>
           <div className="h-1 w-20 rounded-full bg-blue-500/60 animate-data-stream mb-8" aria-hidden />
@@ -489,7 +489,7 @@ export default function Home() {
       </section>
 
       {/* Experience Section */}
-      <section id="experience" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="experience-heading">
+      <section id="experience" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="experience-heading">
         <div className="max-w-4xl mx-auto animate-on-scroll animate-from-right">
           <h2 id="experience-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Professional Experience</h2>
           <div className="flex items-center gap-2 mb-8">
@@ -571,7 +571,7 @@ export default function Home() {
       </section>
 
       {/* Projects Section */}
-      <section id="projects" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="projects-heading">
+      <section id="projects" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="projects-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-left">
           <h2 id="projects-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Featured Projects</h2>
           <span className="section-heading-line -mt-6 mb-2 block" aria-hidden />
@@ -636,7 +636,7 @@ export default function Home() {
       </section>
 
       {/* Impact Metrics Section */}
-      <section id="metrics" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="metrics-heading">
+      <section id="metrics" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="metrics-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-right">
           <h2 id="metrics-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Impact & Metrics</h2>
 
@@ -661,7 +661,7 @@ export default function Home() {
       </section>
 
       {/* FAQ Section - SEO-friendly for featured snippets */}
-      <section id="faq" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="faq-heading">
+      <section id="faq" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="faq-heading">
         <div className="max-w-3xl mx-auto animate-on-scroll animate-from-left">
           <h2 id="faq-heading" className="text-3xl sm:text-4xl font-bold mb-4">Frequently Asked Questions</h2>
           <div className="h-0.5 w-16 rounded-full overflow-hidden mb-8 sm:mb-12 bg-blue-500/20" aria-hidden><div className="h-full w-full animate-data-stream rounded-full" /></div>
@@ -698,7 +698,7 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-transparent" aria-labelledby="contact-heading">
+      <section id="contact" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="contact-heading">
         <div className="max-w-2xl mx-auto text-center animate-on-scroll animate-fade">
           <h2 id="contact-heading" className="text-3xl sm:text-4xl font-bold mb-4 sm:mb-6">Let's Connect</h2>
           <span className="section-heading-line mb-4" aria-hidden />
