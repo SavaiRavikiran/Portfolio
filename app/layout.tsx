@@ -136,7 +136,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${dancingScript.variable} font-sans antialiased min-h-screen`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
           <a
             href="#main-content"
             className="skip-to-content"
