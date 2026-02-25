@@ -1,0 +1,92 @@
+# GitLab CI/CD for Portfolio (Next.js)
+# Push to your GitLab repo; pipeline runs on every push to main/master.
+# To deploy: set CI/CD variables in GitLab (Settings → CI/CD → Variables).
+
+default:
+  image: node:20-alpine
+
+variables:
+  PNPM_VERSION: "9"
+
+# Cache pnpm store and node_modules for faster runs
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .pnpm-store
+    - node_modules
+
+stages:
+  - install
+  - lint
+  - build
+  - deploy
+
+# Install dependencies
+install:
+  stage: install
+  before_script:
+    - corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm config set store-dir .pnpm-store
+  script:
+    - pnpm install --frozen-lockfile
+  artifacts:
+    paths:
+      - node_modules
+      - .pnpm-store
+    expire_in: 1 hour
+
+# Lint (optional – remove or set allow_failure: false to block on lint errors)
+lint:
+  stage: lint
+  needs: [install]
+  before_script:
+    - corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm run lint
+  allow_failure: true
+
+# Build Next.js app
+build:
+  stage: build
+  needs: [install]
+  before_script:
+    - corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm run build
+  artifacts:
+    paths:
+      - .next
+      - public
+    expire_in: 1 week
+
+# Deploy (customize for your hosting)
+# Option A: Deploy to Vercel (set VERCEL_TOKEN and VERCEL_ORG_ID in GitLab CI/CD Variables)
+# Option B: Deploy to your server via SSH/rsync (set SSH keys and DEPLOY_HOST)
+# Option C: Use GitLab Pages with static export (requires next.config output: 'export')
+deploy:
+  stage: deploy
+  needs: [build]
+  image: node:20-alpine
+  before_script:
+    - corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+  script:
+    - echo "Build completed. Add your deploy steps below."
+    # Example: Vercel
+    # - npm i -g vercel
+    # - vercel pull --yes --environment=production --token=$VERCEL_TOKEN
+    # - vercel build --prod --token=$VERCEL_TOKEN
+    # - vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
+    #
+    # Example: Copy to server via rsync (set SSH keys in CI/CD Variables)
+    # - apk add --no-cache openssh-client rsync
+    # - eval $(ssh-agent -s) && ssh-add <(echo "$SSH_PRIVATE_KEY")
+    # - rsync -avz --delete .next/ user@$DEPLOY_HOST:/var/www/portfolio/.next/
+  when: manual
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"
