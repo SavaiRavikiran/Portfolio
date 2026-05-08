@@ -24,7 +24,7 @@ import {
 import { useScrollAnimations } from '@/hooks/use-in-view'
 import { highlightKeywords } from '@/lib/highlight-keywords'
 import { SITE_EMAIL, SITE_GITHUB, SITE_LINKEDIN } from '@/lib/constants'
-import { PencilButton, ThemeToggle } from '@/components/common'
+import { FontSwitcher, PencilButton, ThemeToggle } from '@/components/common'
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -68,6 +68,8 @@ export default function Home() {
   ]
 
   const sectionIds = ['home', 'about', 'services', 'skills', 'certs', 'experience', 'projects', 'metrics', 'faq', 'contact']
+  const STICKY_COLORS = ['sticky-note-yellow', 'sticky-note-pink', 'sticky-note-blue', 'sticky-note-green', 'sticky-note-lavender', 'sticky-note-peach', 'sticky-note-mint']
+  const sticky = (i: number) => STICKY_COLORS[i % STICKY_COLORS.length]
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -153,8 +155,9 @@ export default function Home() {
             )}
           </div>
 
-          {/* Theme toggle + Mobile menu */}
+          {/* Font switcher + Theme toggle + Mobile menu */}
           <div className="flex items-center gap-1">
+            <FontSwitcher />
             <ThemeToggle />
           {/* Mobile Menu Button - 48px min touch target */}
           <button
@@ -270,53 +273,61 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-10 sm:py-14 md:py-16 px-4 sm:px-6 bg-transparent" aria-labelledby="about-heading">
+      {/* About Section – compact so it fits in one viewport */}
+      <section id="about" className="py-6 sm:py-8 md:py-10 px-4 sm:px-6 bg-transparent min-h-0" aria-labelledby="about-heading">
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-left">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="space-y-6">
-              <h2 id="about-heading" className="text-3xl sm:text-4xl font-bold">About Me</h2>
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6 items-start">
+            <div className="space-y-3">
+              <h2 id="about-heading" className="text-2xl sm:text-3xl font-bold">About Me</h2>
               <span className="section-heading-line" aria-hidden />
-              <div className="space-y-4 text-[hsl(var(--foreground))]/70">
+              <div className="space-y-2 text-sm sm:text-base text-[hsl(var(--foreground))]/70">
                 <p>{highlightKeywords('I am a Certified Senior DevOps Engineer with 6.5+ years of hands-on experience in designing, building, and maintaining enterprise-grade cloud infrastructure. Specialized in automating complex CI/CD pipelines, orchestrating containerized applications, and implementing production-ready monitoring solutions.')}</p>
                 <p>{highlightKeywords('My expertise spans across AWS cloud architecture, Kubernetes orchestration, Infrastructure as Code (Terraform/Ansible), and DevSecOps practices. I\'ve led infrastructure optimization initiatives for Fortune 500 companies in FinTech and enterprise banking domains, consistently delivering high-availability, scalable solutions.')}</p>
                 <p>{highlightKeywords('Passionate about automation, infrastructure reliability, and fostering DevOps culture. Certified Kubernetes Administrator (CKA) and Prometheus Certified Associate with a proven track record of reducing deployment times and improving system reliability.')}</p>
               </div>
 
-              {/* Stats */}
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-6">
-                <div className="glass-card p-3 sm:p-4 stagger-item">
-                  <div className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">6.5+</div>
-                  <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Years Experience</div>
+              {/* Stats – square sticky notes in a grid */}
+              <div className="grid grid-cols-2 gap-3 pt-3 max-w-md mx-auto sm:mx-0">
+                <div className="aspect-square min-w-0 w-full max-w-[10rem] mx-auto">
+                  <div className={`sticky-note ${sticky(0)} p-3 sm:p-4 h-full w-full stagger-item flex flex-col justify-center items-center text-center`}>
+                    <div className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">6.5+</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">Years Experience</div>
+                  </div>
                 </div>
-                <div className="glass-card p-3 sm:p-4 stagger-item">
-                  <div className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">4+</div>
-                  <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">Enterprise Clients</div>
+                <div className="aspect-square min-w-0 w-full max-w-[10rem] mx-auto">
+                  <div className={`sticky-note ${sticky(1)} p-3 sm:p-4 h-full w-full stagger-item flex flex-col justify-center items-center text-center`}>
+                    <div className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">4+</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">Enterprise Clients</div>
+                  </div>
                 </div>
-                <div className="glass-card p-3 sm:p-4 stagger-item">
-                  <div className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">20+</div>
-                  <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">CI/CD Pipelines</div>
+                <div className="aspect-square min-w-0 w-full max-w-[10rem] mx-auto">
+                  <div className={`sticky-note ${sticky(2)} p-3 sm:p-4 h-full w-full stagger-item flex flex-col justify-center items-center text-center`}>
+                    <div className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">20+</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">CI/CD Pipelines</div>
+                  </div>
                 </div>
-                <div className="glass-card p-3 sm:p-4 stagger-item">
-                  <div className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400">10+</div>
-                  <div className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">K8s Clusters Managed</div>
+                <div className="aspect-square min-w-0 w-full max-w-[10rem] mx-auto">
+                  <div className={`sticky-note ${sticky(3)} p-3 sm:p-4 h-full w-full stagger-item flex flex-col justify-center items-center text-center`}>
+                    <div className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">10+</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">K8s Clusters Managed</div>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Experience Timeline Preview */}
-            <div className="space-y-4">
-              <h3 className="text-2xl font-bold mb-6">Career Journey</h3>
+            <div className="space-y-2">
+              <h3 className="text-xl font-bold mb-3">Career Journey</h3>
               {[
                 { company: 'EPAM Systems', role: 'Senior DevOps Engineer', year: '2023–Present' },
                 { company: 'Annalect', role: 'AWS DevOps Engineer', year: '2022–2023' },
                 { company: 'Test Yantra', role: 'DevOps Engineer', year: '2021–2022' },
                 { company: 'Aravina', role: 'DevOps Engineer', year: '2019–2021' },
               ].map((exp, idx) => (
-                <div key={idx} className="glass-card p-4 border-l-2 border-blue-600 stagger-item">
-                  <div className="font-bold">{exp.role}</div>
-                  <div className="text-sm text-[hsl(var(--foreground))]/60">{exp.company}</div>
-                  <div className="text-xs text-[hsl(var(--foreground))]/40 mt-1">{exp.year}</div>
+                <div key={idx} className={`sticky-note ${sticky(idx)} p-3 sm:p-4 stagger-item min-h-0`}>
+                  <div className="font-bold text-sm sm:text-base">{exp.role}</div>
+                  <div className="text-xs sm:text-sm text-[hsl(var(--foreground))]/60">{exp.company}</div>
+                  <div className="text-xs text-[hsl(var(--foreground))]/40 mt-0.5">{exp.year}</div>
                 </div>
               ))}
             </div>
@@ -360,7 +371,7 @@ export default function Home() {
                 description: 'Security integrated into CI/CD: SAST/DAST, dependency and container image scanning (Trivy, Snyk), secret management, and compliance-as-code for regulated environments.',
               },
             ].map((s, idx) => (
-              <div key={idx} className="glass-card p-6 stagger-item animate-deploy-hover">
+              <div key={idx} className={`sticky-note ${sticky(idx)} p-6 stagger-item animate-deploy-hover`}>
                 <h3 className="text-xl font-bold mb-2">{highlightKeywords(s.title)}</h3>
                 <p className="text-[hsl(var(--foreground))]/70 text-sm">{highlightKeywords(s.description)}</p>
               </div>
@@ -410,7 +421,7 @@ export default function Home() {
             ].map((skillGroup, idx) => {
               const Icon = skillGroup.icon
               return (
-                <div key={idx} className="glass-card p-6 stagger-item">
+                <div key={idx} className={`sticky-note ${sticky(idx)} p-6 stagger-item`}>
                   <div className="flex items-center gap-3 mb-4">
                     <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-500/10 dark:bg-blue-500/20 animate-server-pulse">
                       <Icon size={24} className="text-blue-600 dark:text-blue-400" />
@@ -469,14 +480,14 @@ export default function Home() {
             ].map((cert, idx) => {
               const Icon = cert.icon
               return (
-                <div key={idx} className="glass-card p-6 flex gap-4 stagger-item animate-deploy-hover animate-border-glow relative overflow-hidden">
-                  <div className="w-14 h-14 rounded-lg bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center flex-shrink-0 animate-server-pulse">
-                    <Icon size={28} className="text-blue-600 dark:text-blue-400" />
+                <div key={idx} className={`sticky-note ${sticky(idx)} p-6 flex gap-4 stagger-item animate-deploy-hover relative overflow-hidden`}>
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-blue-100/80 dark:bg-blue-900/50 flex items-center justify-center flex-shrink-0 animate-server-pulse">
+                    <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600 dark:text-blue-400" />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-bold">{highlightKeywords(cert.title)}</h3>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-bold text-base sm:text-lg">{highlightKeywords(cert.title)}</h3>
                     <p className="text-sm text-gray-600 dark:text-gray-400">{highlightKeywords(cert.issuer)}</p>
-                    <div className="flex justify-between items-center mt-3 text-xs text-gray-500 dark:text-gray-400">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 items-center mt-3 text-xs text-gray-500 dark:text-gray-400">
                       <span>{cert.year}</span>
                       <span>{cert.validity}</span>
                     </div>
@@ -547,14 +558,14 @@ export default function Home() {
                 ],
               },
             ].map((exp, idx) => (
-              <div key={idx} className="glass-card p-8 border-l-4 border-blue-600 stagger-item">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
-                  <div>
-                    <h3 className="text-2xl font-bold">{highlightKeywords(exp.role)}</h3>
+              <div key={idx} className={`sticky-note ${sticky(idx)} p-5 sm:p-8 stagger-item`}>
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4 gap-1">
+                  <div className="min-w-0">
+                    <h3 className="text-xl sm:text-2xl font-bold">{highlightKeywords(exp.role)}</h3>
                     <p className="text-blue-600 dark:text-blue-400 font-medium">{highlightKeywords(exp.company)}</p>
                     <p className="text-sm text-gray-600 dark:text-gray-400">{exp.location}</p>
                   </div>
-                  <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">{exp.period}</span>
+                  <span className="text-sm text-gray-600 dark:text-gray-400 font-medium flex-shrink-0">{exp.period}</span>
                 </div>
                 <ul className="space-y-2">
                   {exp.achievements.map((achievement, i) => (
@@ -616,7 +627,7 @@ export default function Home() {
                 impact: 'Identified and resolved 100+ vulnerabilities',
               },
             ].map((project, idx) => (
-              <div key={idx} className={`glass-card p-6 group hover:border-blue-500/50 stagger-item animate-deploy-hover ${idx === 0 ? 'animate-build-progress' : ''}`}>
+              <div key={idx} className={`sticky-note ${sticky(idx)} p-6 group stagger-item animate-deploy-hover ${idx === 0 ? 'animate-build-progress' : ''}`}>
                 <h3 className="text-xl font-bold mb-2">{highlightKeywords(project.title)}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-4">{highlightKeywords(project.description)}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
@@ -640,7 +651,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto animate-on-scroll animate-from-right">
           <h2 id="metrics-heading" className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12">Impact & Metrics</h2>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {[
               { metric: '40%', label: 'Deployment Time Reduction', icon: Zap },
               { metric: '99.9%', label: 'Infrastructure Uptime', icon: Server },
@@ -649,7 +660,7 @@ export default function Home() {
             ].map((item, idx) => {
               const Icon = item.icon
               return (
-                <div key={idx} className="glass-card p-5 sm:p-8 text-center stagger-item">
+                <div key={idx} className={`sticky-note ${sticky(idx)} p-5 sm:p-8 text-center stagger-item`}>
                   <Icon size={28} className="mx-auto mb-3 sm:mb-4 text-blue-600 dark:text-blue-400 sm:w-8 sm:h-8" />
                   <div className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2 text-gray-900 dark:text-gray-100 animate-metric-glow">{item.metric}</div>
                   <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-tight">{highlightKeywords(item.label)}</p>
@@ -688,7 +699,7 @@ export default function Home() {
                 a: 'Start with automation of builds and deployments, add monitoring and logging, adopt IaC, and integrate security into the pipeline (DevSecOps). Investing in documentation, runbooks, and blameless post-mortems also strengthens DevOps culture.',
               },
             ].map((faq, idx) => (
-              <article key={idx} className="glass-card p-6 stagger-item animate-deploy-hover animate-border-glow">
+              <article key={idx} className={`sticky-note ${sticky(idx)} p-6 stagger-item animate-deploy-hover`}>
                 <h3 className="text-lg font-bold mb-2 text-blue-600 dark:text-blue-400">{highlightKeywords(faq.q)}</h3>
                 <p className="text-[hsl(var(--foreground))]/70 text-sm leading-relaxed">{highlightKeywords(faq.a)}</p>
               </article>
@@ -737,9 +748,9 @@ export default function Home() {
             </PencilButton>
           </div>
 
-          <div className="glass-card p-6 sm:p-8 space-y-4 hand-drawn-radius">
-            <h3 className="text-xl font-bold">Contact Information</h3>
-            <div className="text-[hsl(var(--foreground))]/60 space-y-2">
+          <div className={`sticky-note ${sticky(0)} p-5 sm:p-8 space-y-4 hand-drawn-radius text-left max-w-full`}>
+            <h3 className="text-lg sm:text-xl font-bold">Contact Information</h3>
+            <div className="text-[hsl(var(--foreground))]/60 space-y-2 text-sm sm:text-base break-words">
               <p>Email: {SITE_EMAIL}</p>
               <p>LinkedIn: linkedin.com/in/senior-devops-engineer-ravikiran</p>
               <p>GitHub: github.com/ravikiransavai</p>
